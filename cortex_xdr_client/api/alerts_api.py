@@ -130,7 +130,7 @@ class AlertsAPI(BaseAPI):
 
         if exclude_alert_source_list is not None:
             filters.append(
-                request_filter("alert_source", "nin", exclude_alert_source_list)
+                request_filter("alert_source", "not in", exclude_alert_source_list)
             )
 
         if severities is not None and len(severities) > 0:
